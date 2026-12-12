@@ -1,0 +1,641 @@
+/* ==========================================================================
+   Nemajor Performance — стили витрины
+   Содержание:
+   1. Переменные (цвета, шрифты)
+   2. Базовые стили
+   3. Общие компоненты (контейнер, кнопки, поля)
+   4. Шапка
+   5. Главный экран и подбор по авто
+   6. Каталог (фильтры, карточки)
+   7. Как заказать, призыв к действию, подвал
+   8. Окно карточки товара
+   9. Адаптивность и доступность
+   ========================================================================== */
+
+
+/* 1. Переменные ----------------------------------------------------------- */
+
+:root {
+  /* Тёмная тема — основная (фирменные красный, чёрный, серебристый) */
+  --color-bg: #0a0a0c;
+  --color-surface: #141417;
+  --color-surface-alt: #1c1c21;
+  --color-line: #2b2b32;
+  --color-text: #f3f3f5;
+  --color-muted: #9c9ca7;
+  --color-red: #e4160b;
+  --color-silver: #c8ccd2;
+  --color-whatsapp: #1fa855;
+
+  --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --radius: 8px;
+  --header-height: 60px;
+}
+
+/* Светлая тема для устройств, где она включена в системе */
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg: #f2f2f4;
+    --color-surface: #ffffff;
+    --color-surface-alt: #e9e9ed;
+    --color-line: #d3d3da;
+    --color-text: #121214;
+    --color-muted: #5d5d69;
+    --color-silver: #55595f;
+  }
+}
+
+
+/* 2. Базовые стили -------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 10px);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 16px/1.5 var(--font-body);
+  /* отступы под вырезы и панели на телефонах */
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+
+/* 3. Общие компоненты ----------------------------------------------------- */
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+.section {
+  padding: 44px 0;
+}
+
+.section--flush {
+  padding-top: 0;
+}
+
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.section__title {
+  font-size: clamp(30px, 5vw, 44px);
+}
+
+/* Кнопки */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  filter: brightness(1.12);
+}
+
+.btn--red {
+  background: var(--color-red);
+  color: #fff;
+}
+
+.btn--whatsapp {
+  background: var(--color-whatsapp);
+  color: #fff;
+}
+
+/* Поля ввода и выпадающие списки */
+.input,
+select {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field__label {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+
+/* 4. Шапка ---------------------------------------------------------------- */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: var(--header-height);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Картинка логотипа: почти вся высота шапки (по 6px отступа сверху и снизу).
+   Размер шапки меняется одной строкой --header-height в блоке :root */
+.logo__img {
+  display: block;
+  height: calc(var(--header-height) - 12px);
+  width: auto;
+}
+
+.logo__main {
+  font-size: 26px;
+  color: var(--color-red);
+}
+
+.logo__sub {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-silver);
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.nav a {
+  font-size: 15px;
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--color-text);
+}
+
+
+/* 5. Главный экран -------------------------------------------------------- */
+
+.hero {
+  padding: 46px 0 34px;
+  border-bottom: 1px solid var(--color-line);
+  background:
+    repeating-linear-gradient(115deg, transparent 0 46px, rgba(200, 204, 210, 0.045) 46px 47px),
+    radial-gradient(900px 380px at 85% -10%, rgba(228, 22, 11, 0.32), transparent 70%);
+}
+
+.hero__title {
+  max-width: 11ch;
+  font-size: clamp(40px, 8vw, 84px);
+}
+
+.hero__text {
+  max-width: 52ch;
+  margin: 14px 0 26px;
+  font-size: 18px;
+  color: var(--color-muted);
+}
+
+.finder {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  align-items: end;
+  max-width: 860px;
+  padding: 18px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-top: 3px solid var(--color-red);
+  border-radius: var(--radius);
+}
+
+.finder__count {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.finder__count b {
+  color: var(--color-text);
+}
+
+
+/* 6. Каталог -------------------------------------------------------------- */
+
+.input--search {
+  max-width: 260px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.chip {
+  min-height: 42px;
+  padding: 9px 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--color-red);
+  border-color: var(--color-red);
+  color: #fff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.card:hover {
+  border-color: var(--color-red);
+  transform: translateY(-2px);
+}
+
+.card__info {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+}
+
+.card__title {
+  font-size: 22px;
+}
+
+.card__meta {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* Заглушка вместо фото товара */
+.photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.photo__tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 6px 8px;
+  font: 600 12px/1 var(--font-body);
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 4px;
+}
+
+.photo__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 36px;
+  text-align: center;
+  color: var(--color-muted);
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius);
+}
+
+
+/* 7. Как заказать, призыв к действию, подвал ------------------------------ */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps__item {
+  counter-increment: step;
+  padding: 18px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+/* Номер шага — шаги идут по порядку, поэтому нумерация уместна */
+.steps__item::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-red);
+  border-radius: 50%;
+}
+
+.steps__item b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.steps__item span {
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 30px;
+  color: #fff;
+  background: linear-gradient(120deg, #16161a, #2a0b0a);
+  border: 1px solid #3a1210;
+  border-radius: 10px;
+}
+
+.cta__title {
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+.cta__text {
+  margin: 6px 0 0;
+  color: #c9c9d0;
+}
+
+.footer {
+  padding: 26px 0;
+  font-size: 14px;
+  color: var(--color-muted);
+  border-top: 1px solid var(--color-line);
+}
+
+
+/* 8. Окно карточки товара ------------------------------------------------- */
+
+.modal {
+  width: min(960px, calc(100% - 20px));
+  max-height: calc(100% - 20px);
+  padding: 0;
+  overflow: auto;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+}
+
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.modal__close {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  float: right;
+  width: 40px;
+  height: 40px;
+  margin: 8px;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.product {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+.product__gallery .photo {
+  aspect-ratio: 1 / 1;
+  font-size: 90px;
+}
+
+.thumbs {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+}
+
+.thumb {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 2px solid var(--color-line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.thumb[aria-current="true"] {
+  border-color: var(--color-red);
+}
+
+.product__details {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 20px;
+}
+
+.product__title {
+  font-size: 34px;
+}
+
+.product__description {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.facts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.facts b {
+  color: var(--color-text);
+}
+
+.order-form {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  background: var(--color-surface-alt);
+  border-radius: var(--radius);
+}
+
+.order-form__note {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.order-success {
+  padding: 14px;
+  background: rgba(31, 168, 85, 0.14);
+  border: 1px solid var(--color-whatsapp);
+  border-radius: var(--radius);
+}
+
+
+/* 9. Адаптивность и доступность ------------------------------------------- */
+
+@media (max-width: 760px) {
+  .nav {
+    display: none;
+  }
+
+  /* Каталог: 2 карточки в ряд, на экране помещаются 4 */
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .card__info {
+    gap: 4px;
+    padding: 10px;
+  }
+
+  .card__title {
+    font-size: 17px;
+    line-height: 1.1;
+  }
+
+  .card__meta {
+    font-size: 12px;
+  }
+
+  .card .price {
+    font-size: 20px;
+  }
+
+  .photo {
+    font-size: 44px;
+  }
+
+  .photo__tag {
+    top: 6px;
+    left: 6px;
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+
+  .product {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

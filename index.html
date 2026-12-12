@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nemajor Performance — автозапчасти из Китая под заказ</title>
+  <meta name="description" content="Рули, салон, экстерьер и свет для вашего авто. Подбор по марке и модели, доставка из Китая в Казахстан.">
+
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container header__bar">
+      <a class="logo" href="#top" aria-label="Nemajor Performance">
+        <img class="logo__img" src="images/logo.png" alt="Nemajor Performance">
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#how">Как заказать</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+
+      <a class="btn btn--whatsapp" data-whatsapp target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Главный экран с подбором по авто -->
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero__title">Кастомные запчасти для вашего автомобиля</h1>
+        <p class="hero__text">
+          Выберите марку и модель, и мы покажем только то, что подойдёт.
+          Доставка в Казахстан, цена и срок видны сразу.
+        </p>
+
+        <div class="finder">
+          <label class="field">
+            <span class="field__label">Марка</span>
+            <select id="brandSelect"></select>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Модель</span>
+            <select id="modelSelect" disabled></select>
+          </label>
+
+          <a class="btn btn--red" href="#catalog">Показать детали</a>
+
+          <p class="finder__count" id="resultCount"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Каталог -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Каталог</h2>
+          <input
+            class="input input--search"
+            id="searchInput"
+            type="search"
+            placeholder="Поиск по названию"
+            aria-label="Поиск по названию">
+        </div>
+
+        <div class="chips" id="categoryChips" role="group" aria-label="Категории"></div>
+        <div class="grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Как заказать -->
+    <section class="section section--flush" id="how">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Как заказать</h2>
+        </div>
+
+        <ol class="steps">
+          <li class="steps__item">
+            <b>Выберите деталь</b>
+            <span>Подберите по авто или найдите в каталоге.</span>
+          </li>
+          <li class="steps__item">
+            <b>Закажите удобным способом</b>
+            <span>Через сайт или напишите нам в WhatsApp.</span>
+          </li>
+          <li class="steps__item">
+            <b>Оплатите</b>
+            <span>По ссылке на оплату. После оплаты заказ сразу идёт в работу.</span>
+          </li>
+          <li class="steps__item">
+            <b>Получите заказ</b>
+            <span>Привезём из Китая и сообщим, когда он будет готов.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Призыв к действию -->
+    <section class="section section--flush" id="contact">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2 class="cta__title">Не нашли нужную деталь?</h2>
+            <p class="cta__text">Напишите марку, модель и год. Найдём и привезём под заказ.</p>
+          </div>
+          <a class="btn btn--whatsapp" data-whatsapp target="_blank" rel="noopener">Написать в WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Nemajor Performance. Демо-версия: товары, цены и фото ненастоящие.
+    </div>
+  </footer>
+
+  <!-- Окно карточки товара (содержимое рисует js/app.js) -->
+  <dialog class="modal" id="productModal" aria-label="Карточка товара">
+    <button class="modal__close" id="modalClose" aria-label="Закрыть">✕</button>
+    <div id="modalBody"></div>
+  </dialog>
+
+  <!-- Порядок важен: сначала данные, потом логика -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

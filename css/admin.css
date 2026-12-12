@@ -1,0 +1,302 @@
+/* ==========================================================================
+   Стили админки. Подключаются после styles.css и используют его переменные.
+   ========================================================================== */
+
+.admin {
+  padding-top: 24px;
+  padding-bottom: 60px;
+}
+
+.admin__notice {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--color-muted);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius);
+}
+
+.btn--outline {
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-silver);
+}
+
+.btn--small {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.btn--danger {
+  color: var(--color-red);
+  background: transparent;
+  border: 1px solid var(--color-red);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+
+/* Таблицы ----------------------------------------------------------------- */
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.table th,
+.table td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.table th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.table tr:last-child td {
+  border-bottom: 0;
+}
+
+.table small {
+  display: block;
+  color: var(--color-muted);
+}
+
+.table .actions {
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.table select {
+  min-width: 160px;
+  min-height: 38px;
+  padding: 6px 10px;
+}
+
+
+/* Форма товара ------------------------------------------------------------ */
+
+.modal--form {
+  width: min(560px, calc(100% - 20px));
+}
+
+.product-form {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+}
+
+.product-form h2 {
+  font-size: 30px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-red);
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+textarea.input {
+  resize: vertical;
+}
+
+@media (max-width: 560px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Вход в админку ---------------------------------------------------------- */
+
+.header__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.login {
+  display: grid;
+  place-items: center;
+  padding: 40px 0;
+}
+
+.login__form {
+  display: grid;
+  gap: 14px;
+  width: min(380px, 100%);
+  padding: 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-top: 3px solid var(--color-red);
+  border-radius: var(--radius);
+}
+
+.login__title {
+  font-size: 32px;
+}
+
+.login__error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-red);
+}
+
+.field__hint {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+
+/* Выбор нескольких товаров ------------------------------------------------ */
+
+.col-check {
+  width: 44px;
+  text-align: center;
+}
+
+.col-check input {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--color-red);
+}
+
+
+/* Марки и модели ---------------------------------------------------------- */
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inline-form .input {
+  flex: 1 1 200px;
+  max-width: 340px;
+}
+
+#brandForm {
+  margin-bottom: 18px;
+}
+
+.brand {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.brand__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand__name {
+  font-size: 26px;
+}
+
+.brand__models {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 6px 6px 12px;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+}
+
+.tag__remove {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  line-height: 1;
+  color: var(--color-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.tag__remove:hover {
+  color: #fff;
+  background: var(--color-red);
+}
+
+
+/* Выбор авто в форме товара ----------------------------------------------- */
+
+.compat {
+  display: grid;
+  gap: 10px;
+  max-height: 260px;
+  padding: 10px;
+  overflow-y: auto;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+}
+
+.compat__brand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+}
+
+.compat__brand legend {
+  padding: 0 6px;
+  font-weight: 600;
+  color: var(--color-silver);
+}
