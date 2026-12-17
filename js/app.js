@@ -220,13 +220,6 @@ function renderProductModal() {
         '<a class="btn btn--whatsapp" target="_blank" rel="noopener" href="' + buildWhatsAppLink(whatsappText) + '">' +
           "Заказать в WhatsApp" +
         "</a>" +
-        '<form class="order-form" id="orderForm">' +
-          '<input class="input" name="name" placeholder="Ваше имя" required autocomplete="name">' +
-          '<input class="input" name="phone" type="tel" placeholder="Телефон" required autocomplete="tel">' +
-          '<input class="input" name="city" placeholder="Город" required autocomplete="address-level2">' +
-          '<button class="btn btn--red" type="submit">Оформить заказ на сайте</button>' +
-          '<span class="order-form__note">После оплаты заказ автоматически придёт в Telegram и таблицу.</span>' +
-        "</form>" +
       "</div>" +
     "</div>";
 }
@@ -237,46 +230,6 @@ function openProduct(productId) {
   renderProductModal();
   els.modal.showModal();
 }
-
-/**
- * Оформление заказа: запись в базу.
- * Дальше по плану: уведомление в Telegram → запись в таблицу → ссылка на оплату.
- */
-async function submitOrder(form) {
-  const product = modalState.product;
-  const button = form.querySelector("button[type=submit]");
-  button.disabled = true;
-
-  let order;
-  try {
-    order = await Store.createOrder({
-      productId: product.id,
-      name: form.name.value.trim(),
-      phone: form.phone.value.trim(),
-      city: form.city.value.trim(),
-    });
-  } catch (error) {
-    button.disabled = false;
-    alert("Не удалось отправить заказ. Попробуйте ещё раз или напишите нам в WhatsApp.");
-    return;
-  }
-
-  const box = document.createElement("div");
-  box.className = "order-success";
-
-  const title = document.createElement("b");
-  title.textContent = "Заказ " + order.number + " принят";
-
-  // textContent, а не innerHTML: данные клиента нельзя вставлять как HTML
-  const text = document.createElement("div");
-  text.textContent =
-    form.name.value + ", " + form.city.value + ". Мы свяжемся по номеру " + form.phone.value +
-    ". В рабочей версии здесь будет ссылка на оплату.";
-
-  box.append(title, text);
-  form.replaceWith(box);
-}
-
 
 /* 6. Обработчики событий -------------------------------------------------- */
 
@@ -334,12 +287,6 @@ function onModalClick(event) {
   }
 }
 
-function onModalSubmit(event) {
-  if (event.target.id !== "orderForm") return;
-  event.preventDefault();
-  submitOrder(event.target);
-}
-
 function bindEvents() {
   els.brandSelect.addEventListener("change", onBrandChange);
   els.modelSelect.addEventListener("change", onModelChange);
@@ -347,7 +294,6 @@ function bindEvents() {
   els.categoryChips.addEventListener("click", onChipClick);
   els.productGrid.addEventListener("click", onGridClick);
   els.modal.addEventListener("click", onModalClick);
-  els.modal.addEventListener("submit", onModalSubmit);
   els.modalClose.addEventListener("click", () => els.modal.close());
 }
 

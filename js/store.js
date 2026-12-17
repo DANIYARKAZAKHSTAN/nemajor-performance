@@ -8,9 +8,8 @@
 
    Структура файла:
    1. Подключение
-   2. Товары и фото
-   3. Заказы
-   4. Вход в админку
+   2. Товары и фото и марки
+   3. Вход в админку
    ========================================================================== */
 
 
@@ -33,17 +32,6 @@ function isSupabaseConfigured() {
 
 
 const Store = {
-
-  /** Статусы заказа в том порядке, в котором заказ проходит путь */
-  STATUSES: [
-    { value: "new", label: "Новый" },
-    { value: "paid", label: "Оплачен" },
-    { value: "ordered", label: "Заказан в Китае" },
-    { value: "shipping", label: "В пути" },
-    { value: "done", label: "Выдан" },
-    { value: "cancelled", label: "Отменён" },
-  ],
-
 
   /* 2. Товары и фото ------------------------------------------------------ */
 
@@ -148,50 +136,7 @@ const Store = {
   },
 
 
-  /* 3. Заказы ------------------------------------------------------------- */
-
-  /**
-   * Создаёт заказ с сайта. Название и цену товара база берёт сама (функция create_order),
-   * поэтому с сайта передаём только id товара и данные клиента.
-   * Возвращает { number }.
-   */
-  async createOrder({ productId, name, phone, city }) {
-    const number = unwrap(
-      await db.rpc("create_order", {
-        p_product_id: productId,
-        p_name: name,
-        p_phone: phone,
-        p_city: city,
-      })
-    );
-
-    return { number };
-  },
-
-  /** Только для админа. Новые заказы сверху */
-  async getOrders() {
-    const rows = unwrap(await db.from("orders").select("*").order("created_at", { ascending: false }));
-
-    return rows.map((row) => ({
-      number: row.number,
-      status: row.status,
-      createdAt: row.created_at,
-      productName: row.product_name,
-      price: row.price,
-      customer: {
-        name: row.customer_name,
-        phone: row.customer_phone,
-        city: row.customer_city,
-      },
-    }));
-  },
-
-  async updateOrderStatus(number, status) {
-    unwrap(await db.from("orders").update({ status }).eq("number", number));
-  },
-
-
-  /* 4. Вход в админку ----------------------------------------------------- */
+  /* 3. Вход в админку ----------------------------------------------------- */
 
   async signIn(email, password) {
     unwrap(await db.auth.signInWithPassword({ email, password }));

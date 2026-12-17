@@ -5,11 +5,10 @@
    Структура файла:
    1. Элементы и состояние
    2. Вход и выход
-   3. Заказы
-   4. Товары
-   5. Форма товара и загрузка фото
-   6. Марки и модели
-   7. Вкладки и запуск
+   3. Товары
+   4. Форма товара и загрузка фото
+   5. Марки и модели
+   6. Вкладки и запуск
    ========================================================================== */
 
 
@@ -23,10 +22,6 @@ const els = {
   logoutBtn: document.getElementById("logoutBtn"),
   adminApp: document.getElementById("adminApp"),
   tabs: document.getElementById("adminTabs"),
-  ordersPanel: document.getElementById("ordersPanel"),
-  ordersBody: document.getElementById("ordersBody"),
-  ordersEmpty: document.getElementById("ordersEmpty"),
-  refreshOrdersBtn: document.getElementById("refreshOrdersBtn"),
   productsPanel: document.getElementById("productsPanel"),
   productsBody: document.getElementById("productsBody"),
   addProductBtn: document.getElementById("addProductBtn"),
@@ -81,7 +76,7 @@ async function showAdmin() {
   els.adminApp.hidden = false;
   els.logoutBtn.hidden = false;
 
-  await Promise.all([loadOrders(), loadProducts(), loadBrands()]);
+  await Promise.all([loadProducts(), loadBrands()]);
 }
 
 async function onLogin(event) {
@@ -116,63 +111,7 @@ async function onLogout() {
 }
 
 
-/* 3. Заказы --------------------------------------------------------------- */
-
-function renderStatusSelect(order) {
-  const options = Store.STATUSES.map((status) => {
-    const selected = status.value === order.status ? " selected" : "";
-    return '<option value="' + status.value + '"' + selected + ">" + status.label + "</option>";
-  }).join("");
-
-  return '<select data-order="' + escapeHtml(order.number) + '" aria-label="Статус заказа">' + options + "</select>";
-}
-
-function renderOrderRow(order) {
-  const date = new Date(order.createdAt).toLocaleString("ru-RU");
-  const customer = order.customer;
-
-  return (
-    "<tr>" +
-      "<td><b>" + escapeHtml(order.number) + "</b><small>" + date + "</small></td>" +
-      "<td>" +
-        escapeHtml(customer.name) +
-        '<small><a href="tel:' + escapeHtml(customer.phone) + '">' + escapeHtml(customer.phone) + "</a></small>" +
-        "<small>" + escapeHtml(customer.city) + "</small>" +
-      "</td>" +
-      "<td>" + escapeHtml(order.productName) + "<small>" + formatPrice(order.price) + "</small></td>" +
-      "<td>" + renderStatusSelect(order) + "</td>" +
-    "</tr>"
-  );
-}
-
-async function loadOrders() {
-  try {
-    const orders = await Store.getOrders();
-    els.ordersBody.innerHTML = orders.map(renderOrderRow).join("");
-    els.ordersEmpty.hidden = orders.length > 0;
-  } catch (error) {
-    console.error(error);
-    alert("Не удалось загрузить заказы.\n\nПричина: " + (error.message || error));
-  }
-}
-
-async function onOrderStatusChange(event) {
-  const select = event.target.closest("select[data-order]");
-  if (!select) return;
-
-  select.disabled = true;
-  try {
-    await Store.updateOrderStatus(select.dataset.order, select.value);
-  } catch (error) {
-    alert("Не удалось сменить статус. Попробуйте ещё раз.");
-    await loadOrders(); // вернуть актуальное значение
-  } finally {
-    select.disabled = false;
-  }
-}
-
-
-/* 4. Товары --------------------------------------------------------------- */
+/* 3. Товары --------------------------------------------------------------- */
 
 function renderProductRow(product) {
   return (
@@ -283,7 +222,7 @@ async function onImportDemo() {
 }
 
 
-/* 5. Форма товара и загрузка фото ----------------------------------------- */
+/* 4. Форма товара и загрузка фото ----------------------------------------- */
 
 /**
  * Рисует список марок с галочками.
@@ -447,7 +386,7 @@ async function onPhotosSelected() {
 }
 
 
-/* 6. Марки и модели ------------------------------------------------------- */
+/* 5. Марки и модели ------------------------------------------------------- */
 
 async function loadBrands() {
   try {
@@ -557,10 +496,9 @@ async function onBrandsClick(event) {
 }
 
 
-/* 7. Вкладки и запуск ----------------------------------------------------- */
+/* 6. Вкладки и запуск ----------------------------------------------------- */
 
 function showTab(name) {
-  els.ordersPanel.hidden = name !== "orders";
   els.productsPanel.hidden = name !== "products";
   els.carsPanel.hidden = name !== "cars";
 
@@ -574,15 +512,12 @@ function onTabClick(event) {
   if (!chip) return;
 
   showTab(chip.dataset.tab);
-  if (chip.dataset.tab === "orders") loadOrders(); // вдруг появились новые заказы
 }
 
 function bindEvents() {
   els.loginForm.addEventListener("submit", onLogin);
   els.logoutBtn.addEventListener("click", onLogout);
   els.tabs.addEventListener("click", onTabClick);
-  els.refreshOrdersBtn.addEventListener("click", loadOrders);
-  els.ordersBody.addEventListener("change", onOrderStatusChange);
   els.productsBody.addEventListener("click", onProductsClick);
   els.addProductBtn.addEventListener("click", () => openProductForm());
   els.importDemoBtn.addEventListener("click", onImportDemo);
