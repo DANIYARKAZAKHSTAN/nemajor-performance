@@ -18,7 +18,7 @@
     <div class="container header__bar">
       <span class="logo">
         <img class="logo__img" src="images/logo.png" alt="Nemajor Performance">
-        <span class="logo__sub">Админка</span>
+        <span class="logo__sub">NEMAJOR Admin</span>
       </span>
       <div class="header__actions">
         <a class="btn btn--outline btn--small" href="index.html">На сайт</a>
@@ -59,35 +59,12 @@
     <div id="adminApp" hidden>
 
       <div class="chips" id="adminTabs" role="group" aria-label="Разделы админки">
-        <button class="chip" data-tab="orders" aria-pressed="true">Заказы</button>
-        <button class="chip" data-tab="products" aria-pressed="false">Товары</button>
+        <button class="chip" data-tab="products" aria-pressed="true">Товары</button>
         <button class="chip" data-tab="cars" aria-pressed="false">Марки и модели</button>
       </div>
 
-      <!-- Заказы -->
-      <section id="ordersPanel">
-        <div class="toolbar">
-          <button class="btn btn--outline btn--small" id="refreshOrdersBtn">Обновить</button>
-        </div>
-
-        <div class="table-wrap">
-          <table class="table">
-            <thead>
-              <tr>
-                <th>Заказ</th>
-                <th>Клиент</th>
-                <th>Товар</th>
-                <th>Статус</th>
-              </tr>
-            </thead>
-            <tbody id="ordersBody"></tbody>
-          </table>
-        </div>
-        <p class="empty" id="ordersEmpty" hidden>Заказов пока нет.</p>
-      </section>
-
       <!-- Товары -->
-      <section id="productsPanel" hidden>
+      <section id="productsPanel">
         <div class="toolbar">
           <button class="btn btn--red" id="addProductBtn">Добавить товар</button>
           <button class="btn btn--outline" id="importDemoBtn" hidden>Загрузить демо-товары</button>
